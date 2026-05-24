@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actividad Guiada 2 - Criminalística Aplicada</title>
+    <style>
+        /* Estilos Base e Identidad Visual (Interfaz Dark UI) */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #030816;
+            background-image: radial-gradient(circle at 50% 20%, #0c1a3a 0%, #030816 70%);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+            overflow-x: hidden;
+        }
+
+        /* Contenedor Principal Ajustado para Lectura */
+        .main-container {
+            max-width: 1100px;
+            width: 100%;
+            text-align: center;
+        }
+
+        /* Banner de Cabecera y Título con Gradiente de Color */
+        .header-banner h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            line-height: 1.2;
+            background: linear-gradient(90deg, #4facfe 0%, #00f2fe 25%, #ff0844 60%, #ffb199 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+
+        /* Subtítulo Técnico Descriptivo */
+        .subheader-description {
+            font-size: 0.95rem;
+            color: #a0aec0;
+            max-width: 850px;
+            margin: 0 auto 40px auto;
+            line-height: 1.6;
+            font-weight: 400;
+        }
+
+        /* Menú de Navegación por Pestañas Horizontales */
+        .navigation-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 35px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 15px;
+        }
+
+        .tab-button {
+            background-color: rgba(25, 35, 58, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #cbd5e0;
+            padding: 8px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .tab-button:hover {
+            border-color: #4facfe;
+            color: #ffffff;
+            background-color: rgba(79, 172, 254, 0.1);
+        }
+
+        .tab-button.active {
+            background: linear-gradient(135deg, #1e3a8a 0%, #0d9488 100%);
+            border-color: #00f2fe;
+            color: #ffffff;
+            box-shadow: 0 0 10px rgba(0, 242, 254, 0.3);
+        }
+
+        /* Paneles de Contenido Dinámico */
+        .content-panel {
+            display: none;
+            background-color: rgba(11, 19, 43, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 40px;
+            text-align: left;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            animation: fadeIn 0.5s ease;
+        }
+
+        .content-panel.active {
+            display: block;
+        }
+
+        /* Estilos de la Ficha de Metadatos (Portada) */
+        .metadata-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .metadata-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #4facfe;
+        }
+
+        .metadata-card.docente {
+            border-left-color: #ff0844;
+        }
+
+        .metadata-card h4 {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: #718096;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .metadata-card p {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #edf2f7;
+        }
+
+        /* Tipografía Interna de los Bloques de Contenido */
+        .panel-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #00f2fe;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(0, 242, 254, 0.2);
+            padding-bottom: 10px;
+        }
+
+        p.text-paragraph {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: #e2e8f0;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        /* Bloques de Citas/Opiniones Destacadas */
+        .opinion-blockquote {
+            background-color: rgba(255, 8, 68, 0.05);
+            border-left: 4px solid #ff0844;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .opinion-blockquote.vera {
+            background-color: rgba(79, 172, 254, 0.05);
+            border-left: 4px solid #4facfe;
+        }
+
+        .opinion-blockquote h4 {
+            color: #ffffff;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        /* Lista de Referencias Bibliográficas (Estilo APA) */
+        .references-list {
+            list-style: none;
+        }
+
+        .references-list li {
+            padding-left: 30px;
+            text-indent: -30px;
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #cbd5e0;
+            margin-bottom: 15px;
+        }
+
+        /* Animación suave de aparición */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Adaptabilidad para Dispositivos Móviles */
+        @media (max-width: 768px) {
+            .header-banner h1 { font-size: 1.8rem; }
+            .content-panel { padding: 25px; }
+            .panel-title { font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+        <header class="header-banner">
+            <h1>Análisis Personal del Perfilado Criminal en España &bull; Método V.E.R.A &bull; Modelo ENCUIST</h1>
+            <p class="subheader-description">
+                Estudio criminológico y conductual orientado a la evaluación crítica y operativa de las técnicas técnico-policiales de análisis del comportamiento delictivo aplicadas por las Fuerzas y Cuerpos de Seguridad del Estado.
+            </p>
+        </header>
+
+        <nav class="navigation-tabs">
+            <button class="tab-button active" onclick="switchTab(event, 'inicio')">Inicio</button>
+            <button class="tab-button" onclick="switchTab(event, 'introduccion')">1. Introducción</button>
+            <button class="tab-button" onclick="switchTab(event, 'vera')">2. Método V.E.R.A.</button>
+            <button class="tab-button" onclick="switchTab(event, 'encuist')">3. Modelo ENCUIST</button>
+            <button class="tab-button" onclick="switchTab(event, 'conclusion')">4. Conclusión</button>
+            <button class="tab-button" onclick="switchTab(event, 'referencias')">5. Referencias</button>
+        </nav>
+
+        <div id="inicio" class="content-panel active">
+            <h2 class="panel-title">Ficha Técnica Académica</h2>
+            <div class="metadata-grid">
+                <div class="metadata-card">
+                    <h4>Titulación</h4>
+                    <p>Máster Universitario en Criminología: Delincuencia y Victimología</p>
+                </div>
+                <div class="metadata-card">
+                    <h4>Asignatura</h4>
+                    <p>Criminalística aplicada (6 ECTS)</p>
+                </div>
+                <div class="metadata-card">
+                    <h4>Curso Académico</h4>
+                    <p>2026-2027</p>
+                </div>
+                <div class="metadata-card">
+                    <h4>Estudiante</h4>
+                    <p>Suarez Algora, Patricia</p>
+                </div>
+                <div class="metadata-card docente">
+                    <h4>Docente VIU</h4>
+                    <p>Peláez Alonso, Pedro José</p>
+                </div>
+                <div class="metadata-card">
+                    <h4>Convocatoria</h4>
+                    <p>Primera</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="introduccion" class="content-panel">
+            <h2 class="panel-title">1. Introducción: La evolución del perfilado criminal en España</h2>
+            <p class="text-paragraph">
+                El perfilado criminal en España ha experimentado una transformación notable en las últimas tres décadas. Hace no tanto tiempo, la investigación criminal se basaba fundamentalmente en la experiencia acumulada de los agentes, la intuición policial, los testimonios de testigos y, sobre todo, en la prueba física tradicional. El “perfil” del delincuente era algo informal, casi artístico, que dependía de la perspicacia individual del investigador.
+            </p>
+            <p class="text-paragraph">
+                Con el avance de la psicología forense, la criminología y el análisis de la conducta, las Fuerzas y Cuerpos de Seguridad del Estado han incorporado enfoques más estructurados y científicos. Hoy en día, el perfilado criminal ya no se entiende como una mera “corazonada”, sino como una herramienta que busca interpretar el comportamiento del autor a través de la escena del crimen, las características de la víctima y los patrones de actuación.
+            </p>
+            <p class="text-paragraph">
+                Desde mi punto de vista personal, este cambio representa un avance muy importante. Pasamos de preguntar solo “quién lo hizo” a intentar comprender “cómo lo hizo, por qué lo hizo y cómo es probable que actúe”. Esto permite complementar la evidencia física con la evidencia conductual, enriqueciendo considerablemente la investigación. No obstante, también soy consciente de que todavía nos encontramos en una fase de transición. El perfilado criminal es cada vez más utilizado en la fase investigativa, pero su peso como prueba judicial sigue siendo limitado en muchos juzgados.
+            </p>
+        </div>
+
+        <div id="vera" class="content-panel">
+            <h2 class="panel-title">2. Método V.E.R.A.: Mi visión práctica</h2>
+            <p class="text-paragraph">
+                El método V.E.R.A. se basa en el análisis sistemático de cuatro componentes fundamentales: Víctima, Escena, Reconstrucción y Autor. Es una técnica acumulativa y progresiva que se fundamenta en la recogida rigurosa de datos objetivos para su posterior transformación en inferencias y perfiles conductuales.
+            </p>
+            <div class="opinion-blockquote vera">
+                <h4>Mi opinión personal y valoración crítica:</h4>
+                <p class="text-paragraph" style="margin-bottom: 0;">
+                    Creo que V.E.R.A. es una de las herramientas más honestas y útiles en las primeras etapas de cualquier investigación. Me gusta especialmente porque obliga al investigador a ser riguroso y metódico, evitando que las primeras impresiones o sesgos personales contaminen el análisis. En mi forma de ver las cosas, su mayor valor está en que humaniza el caso al poner a la víctima en el centro y obliga a reconstruir los hechos de manera lógica y ordenada.
+                </p>
+                <br>
+                <p class="text-paragraph" style="margin-bottom: 0;">
+                    Personalmente, pienso que V.E.R.A. me genera confianza porque es estructurado y reduce el riesgo de errores graves en las primeras horas, cuando todo es confuso. Lo he visto como un método que ayuda a “pensar en voz alta” de forma ordenada y profesional. Sin embargo, después de reflexionar bastante, también tengo ciertas dudas importantes. Creo que en la práctica sus conclusiones suelen ser demasiado generales y pueden encajar con varios perfiles distintos. Por lo que, aunque sea muy bueno para organizar el caos inicial, su fuerza se puede perder cuando la investigación avanza y se necesitan respuestas más concretas y específicas. En mi experiencia, es un muy buen punto de partida, pero no siempre resulta decisivo. Me genera una sensación ambivalente: mucha confianza en la fase temprana y cierta frustración cuando necesito mayor precisión. A veces tengo la impresión de que es una herramienta “segura” pero conservadora, que prefiere no arriesgar conclusiones fuertes.
+                </p>
+            </div>
+        </div>
+
+        <div id="encuist" class="content-panel">
+            <h2 class="panel-title">3. Modelo ENCUIST: Análisis desde la interacción</h2>
+            <p class="text-paragraph">
+                El modelo ENCUIST se centra principalmente en el análisis detallado de la personalidad, los rasgos psicobiológicos, los patrones de conducta y las estrategias de comunicación del individuo. Utiliza un marco de rasgos estables (extroversión, neuroticismo, insensibilidad emocional, impulsividad y necesidad de cognición) con aplicaciones directas en interrogatorios, tomas de rehenes y negociación.
+            </p>
+            <div class="opinion-blockquote">
+                <h4>Mi opinión personal y valoración crítica:</h4>
+                <p class="text-paragraph" style="margin-bottom: 0;">
+                    Considero que ENCUIST es uno de los enfoques más fascinantes y con mayor potencial operativo dentro del perfilado criminal. Me parece especialmente valioso porque permite leer a la persona en tiempo real y adaptar la estrategia según su perfil psicológico. Esto puede marcar una diferencia enorme en casos de alta presión como secuestros, extorsiones o interrogatorios de sospechosos difíciles, donde una buena lectura conductual puede ser clave para obtener información o evitar errores graves.
+                </p>
+                <br>
+                <p class="text-paragraph" style="margin-bottom: 0;">
+                    Sin embargo, también es el método que más dudas y precaución me genera. Pienso que es difícil de aplicar correctamente. Requiere no solo formación teórica, sino una sensibilidad, experiencia y capacidad de observación que no todas las personas que lo utilizan poseen al mismo nivel. Personalmente, me preocupa el riesgo de error: los sujetos pueden simular comportamientos, mentir estratégicamente o manipular la interacción, y si el agente interpreta mal una señal, puede llevar toda la investigación por un camino equivocado. Me gusta su profundidad y su enfoque en la interacción humana, pero al mismo tiempo me genera inquietud porque depende demasiado de la interpretación subjetiva. Siento que es una herramienta muy potente cuando se usa correctamente, pero también una de las más peligrosas si no se aplica con prudencia y autocrítica. A veces creo que es un arma de doble filo: muy eficaz en manos expertas, pero muy engañosa en manos menos experimentadas.
+                </p>
+            </div>
+        </div>
+
+        <div id="conclusion" class="content-panel">
+            <h2 class="panel-title">4. Conclusión personal: Situación actual y retos futuros</h2>
+            <p class="text-paragraph">
+                Tras analizar los dos métodos, pienso que el perfilado criminal en España está evolucionando de forma positiva, aunque aún tiene aspectos importantes que mejorar.
+            </p>
+            <p class="text-paragraph">
+                Creo que V.E.R.A. es más seguro, estructurado y fiable en las primeras fases de la investigación, cuando todo es confuso y hay que poner orden. Me da seguridad porque ayuda a no perder el norte. Por otro lado, el método ENCUIST me parece más dinámico, adaptativo y potente en las siguientes fases, cuando ya es posible interactuar directamente con personas. Lo veo como un método más “vivo” y humano.
+            </p>
+            <p class="text-paragraph">
+                Lejos de considerarlos como técnicas rivales, desde mi punto de vista, pienso que se complementan de manera muy buena. Combinar el análisis de la escena (V.E.R.A.) con el análisis de la conducta en la interacción (ENCUIST) puede ofrecer una visión mucho más completa y útil del caso. Para poner un contra, observo que todavía no tienen el reconocimiento judicial que merecerían. Mientras sigan siendo vistos como herramientas orientativas y no como elementos probatorios sólidos, su verdadero potencial seguirá limitado.
+            </p>
+            <p class="text-paragraph">
+                En definitiva, soy optimista respecto al futuro del perfilado criminal en España. Creo que, con más formación continua, más casos documentados, mayor colaboración entre las distintas unidades de las FFCCSE y una mejor integración con el poder judicial, esta disciplina puede consolidarse como una herramienta bastante imprescindible. Personalmente, confío y creo que en los próximos años veamos un salto cualitativo importante y que estas técnicas ganen el respeto y el peso que, desde mi punto de vista, ya se están ganando día a día en la práctica investigativa. Esperemos que pronto podamos ver cómo el perfilado criminal pasa de ser un apoyo para convertirse en un pilar fundamental de la investigación en nuestro país.
+            </p>
+        </div>
+
+        <div id="referencias" class="content-panel">
+            <h2 class="panel-title">5. Referencias Bibliográficas (APA 7)</h2>
+            <ul class="references-list">
+                <li>
+                    Halty, L., González, J. L., & Sotoca, A. (2017). Modelo ENCUIST: aplicación al perfilado criminal. <i>Anuario de Psicología Jurídica</i>, 27(1), 21–31. <span style="color:#00f2fe;"></span>
+                </li>
+                <li>
+                    Soto Castro, J. E., González Ordi, H., & Pérez Nieto, M. A. (2014). La investigación psicológica de los delitos violentos: El método V.E.R.A. <i>Psicopatología Clínica, Legal y Forense</i>, 14, 51–78.
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(event, tabId) {
+            // Ocultar todos los paneles
+            const panels = document.querySelectorAll('.content-panel');
+            panels.forEach(panel => panel.classList.remove('active'));
+
+            // Desactivar todos los botones del menú
+            const buttons = document.querySelectorAll('.tab-button');
+            buttons.forEach(button => button.classList.remove('active'));
+
+            // Mostrar el panel seleccionado y activar el botón correspondiente
+            document.getElementById(tabId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+    </script>
+</body>
+</html>
